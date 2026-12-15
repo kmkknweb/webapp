@@ -42,7 +42,7 @@ input{
 input:focus{outline:none;border-color:#7a0019;background:#fff;}
 .eye{
   position:absolute;right:12px;top:14px;
-  cursor:pointer;font-size:18px;user-select:none;
+  cursor:pointer;font-size:18px;user-select:none;border:0;background:transparent;
 }
 .btn{
   width:100%;padding:13px;background:#7a0019;color:#fff;
@@ -173,15 +173,12 @@ input:focus{outline:none;border-color:#7a0019;background:#fff;}
 
     <div class="divider"></div>
 
-    <label for="email">ชื่อผู้ใช้งาน</label>
-    <div class="input-wrap">
-      <input type="text" id="email" autocomplete="username" placeholder="กรอกชื่อผู้ใช้งาน"/>
-    </div>
+
 
     <label>รหัสผ่าน</label>
     <div class="input-wrap">
       <input type="password" autocomplete="current-password" id="password" placeholder="กรอกรหัสผ่าน"/>
-      <span class="eye" onclick="togglePass(event)">👁</span>
+      <button type="button" class="eye" aria-label="แสดงรหัสผ่าน" aria-pressed="false" onclick="togglePass(event)">👁</button>
     </div>
 
     <button class="btn" onclick="login()">เข้าสู่ระบบ</button>
@@ -198,7 +195,7 @@ input:focus{outline:none;border-color:#7a0019;background:#fff;}
       </div>
 
       <div class="access-notice-body">
-        <p class="access-notice-text">ใช้บัญชีที่ผู้ดูแลระบบกำหนด หากลืมรหัสผ่านให้ติดต่อผู้ดูแลระบบ</p><div class="access-notice-warning">
+        <p class="access-notice-text">ใช้รหัสผ่านที่ผู้ดูแลระบบกำหนด หากลืมรหัสผ่านให้ติดต่อผู้ดูแลระบบ</p><div class="access-notice-warning">
           *** สงวนสิทธิ์ในการอนุมัติเฉพาะผู้ที่เกี่ยวข้องจำเป็นเท่านั้น ***
         </div>
 
@@ -225,10 +222,10 @@ function togglePass(event) {
   const el = event.target;
   if (input.type === 'password') {
     input.type = 'text';
-    el.textContent = '🙈';
+    el.textContent = '🙈'; el.setAttribute('aria-pressed','true'); el.setAttribute('aria-label','ซ่อนรหัสผ่าน');
   } else {
     input.type = 'password';
-    el.textContent = '👁';
+    el.textContent = '👁'; el.setAttribute('aria-pressed','false'); el.setAttribute('aria-label','แสดงรหัสผ่าน');
   }
 }
 </script>
@@ -239,9 +236,9 @@ let busy=false;
 async function login(){
  if(busy)return;
  const msg=document.getElementById('msg');
- const username=document.getElementById('email').value.trim();
+ const username='Admin';
  const password=document.getElementById('password').value;
- if(!username||!password){msg.textContent='กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';return;}
+ if(!password){msg.textContent='กรุณากรอกรหัสผ่าน';return;}
  busy=true;msg.textContent='กำลังตรวจสอบ...';
  try{
  const response=await fetch(CORE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'login',username,password}),credentials:'omit'});
