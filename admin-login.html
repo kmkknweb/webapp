@@ -249,7 +249,7 @@ async function login(){
  if(!result.ok||!result.data?.token)throw new Error(result.error||'LOGIN_FAILED');
  sessionStorage.setItem('agongCoreSession',result.data.token);
  document.getElementById('password').value='';
- msg.textContent='เข้าสู่ระบบสำเร็จ (ทดสอบ API เท่านั้น)';
+ location.replace('admin.html');
  }catch(e){msg.textContent='เข้าสู่ระบบไม่สำเร็จ: '+e.message;}finally{busy=false;}
 }
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
