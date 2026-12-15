@@ -502,6 +502,7 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
    onmouseout="this.style.opacity='0.75'">
   ↗ ดู preview ธีมทั้งหมด
         </a>
+</section>
 <section class="card full">
   <h2>6) Time Capsule — จัดการกิจกรรม</h2>
   <p class="hint">ตั้งค่างานที่ใช้สำหรับฝากคำอธิษฐาน และใช้ดึงรายชื่อในอนาคต</p>
@@ -539,9 +540,7 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
     </div>
   </div>
 </section>
-   
-      </section>
-!-- ════ PHOTO FRAME SETTINGS ════ -->
+<!-- ════ PHOTO FRAME SETTINGS ════ -->
 <section class="card full" style="margin-top:14px">
   <h2>7) ตั้งค่ากรอบภาพ (photo-frame.html)</h2>
   <p class="hint">
@@ -597,7 +596,7 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
 !-- ════ CHARITY SETTINGS ════ -->
       <section class="card full">
 <div class="rotan-admin">
-  <h2>8) ตั้งค่าโรงทานเสมือนจริง — เดือนนี้</h3>
+  <h2>8) ตั้งค่าโรงทานเสมือนจริง — เดือนนี้</h2>
 
   <label>ป้ายกำกับบนวีดีโอ (tag)</label>
   <input id="ra-tag" type="text" placeholder="เช่น ร่วมบุญโรงทานประจำเดือนพฤษภาคม" value="ร่วมบุญโรงทานประจำเดือน">
@@ -1504,7 +1503,7 @@ async function xiamsiSyncToSheet() {
 
   
 <script id="admin-v2-navigation">
-(function(){const grid=document.querySelector('.grid-main');if(!grid)return;const panels=Array.from(grid.children).filter(x=>x.matches('section.card'));if(!panels.length)return;const nav=document.createElement('nav');nav.className='admin-v2-nav';nav.setAttribute('aria-label','เมนูจัดการระบบ');const names=['ลิงก์บริการ','ประกาศหน้าแรก','Popup','แจ้งเตือน','กิจกรรมชิงรางวัล','การ์ดอวยพร','Time Capsule','กรอบภาพ','โรงทานเสมือนจริง','เซียมซีชิงรางวัล','คู่มือทดสอบ'];const buttons=[];function show(i){panels.forEach((p,j)=>p.classList.toggle('admin-v2-hidden',i!==-1&&i!==j));buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i+1)));}['แสดงทั้งหมด',...panels.map((p,i)=>names[i]||p.querySelector('h2,h3')?.textContent||'เมนูเพิ่มเติม')].forEach((name,j)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>show(j-1));nav.append(b);buttons.push(b)});grid.before(nav);show(-1);})();
+(function(){const grid=document.querySelector('.grid-main');if(!grid)return;const defs=[['ลิงก์บริการ','copied1'],['ประกาศหน้าแรก','noticeVersion'],['Popup','popupEnabled'],['แจ้งเตือน','notifTitle'],['กิจกรรมชิงรางวัล','actWeek'],['การ์ดอวยพร','cardEnabled'],['Time Capsule','tcEventName'],['กรอบภาพ','pfStatus'],['โรงทานเสมือนจริง','ra-tag'],['เซียมซีชิงรางวัล','xiamsiStatus']];const entries=defs.map(([name,id])=>({name,panel:document.getElementById(id)?.closest('section.card')})).filter(x=>x.panel);const panels=Array.from(grid.children).filter(x=>x.matches('section.card'));for(const panel of panels){if(!entries.some(x=>x.panel===panel))entries.push({name:panel.querySelector('h2,h3')?.textContent||'เพิ่มเติม',panel});}const nav=document.createElement('nav');nav.className='admin-v2-nav';nav.setAttribute('aria-label','เมนูจัดการระบบ');const buttons=[];function show(panel){panels.forEach(p=>p.classList.toggle('admin-v2-hidden',!!panel&&p!==panel));buttons.forEach(({b,p})=>b.setAttribute('aria-pressed',String(p===panel)));}for(const {name,panel} of [{name:'แสดงทั้งหมด',panel:null},...entries]){const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>show(panel));nav.append(b);buttons.push({b,p:panel});}grid.before(nav);show(null);})();
 </script></body>
 
 </html>
