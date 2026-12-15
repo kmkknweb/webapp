@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>อากงอาม่าออนไลน์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -325,6 +325,8 @@
 .daily-avatar{width:62px!important;height:62px!important;max-width:62px!important;max-height:62px!important;border-radius:50%;object-fit:cover;display:block;}
 .daily-avatar-glow{position:absolute;inset:0;border-radius:50%;}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#651c2c">
 </head>
 <body>
 
@@ -541,6 +543,7 @@ function switchTab(tab){
       </div>
     </section>
 
+    <div class="v2-links"><button type="button" onclick="switchTab('social')">กิจกรรมเพื่อสังคม</button><button type="button" onclick="switchTab('activity')">กิจกรรมศาลเจ้า</button></div>
     <!-- Compact Notice -->
     <button id="noticeCard" class="compact-notice-card" type="button" onclick="openModal('adminPopupModal')">
       <div>
@@ -586,6 +589,7 @@ function switchTab(tab){
     
 
     
+  <footer class="v2-footer">ศาลเจ้าปึงเถ่ากงม่าขอนแก่น · อากงอาม่าออนไลน์ 2.0</footer>
   </div><!-- end tab-home -->
 
   <!-- Tab: Virtual Tour -->
@@ -1846,5 +1850,25 @@ async function renderRealLunarTodayCard(){
 document.addEventListener("DOMContentLoaded", renderRealLunarTodayCard);
 </script>
 
+<style id="v2-polish">
+:root{--gold:#eac27a;--gold-2:#fff0cb;--line:rgba(234,194,122,.19)}
+html,body{font-family:'Noto Sans Thai',Kanit,sans-serif;background:radial-gradient(ellipse at top,#681d2c 0%,#30121d 40%,#170d14 100%);line-height:1.65}
+.app.app-redesign{max-width:780px;margin:auto;padding:24px 18px 12px}
+.daily-header-card,.today-dashboard-card,.compact-notice-card{border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 12px 32px #0003!important}
+.daily-header-card{background:linear-gradient(135deg,#651c2c,#30131e)!important;padding:22px!important}
+.daily-header-text h1{font-size:clamp(23px,4vw,34px)!important;line-height:1.35}
+.home-section-title{margin:24px 0 12px}
+.main-feature-grid{gap:12px!important}
+.feature-card{min-height:120px;border:1px solid var(--line)!important;border-radius:20px!important;transition:transform .18s ease,filter .18s ease}
+.feature-card:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.feature-card:active{transform:scale(.98)}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #ffe5b1;outline-offset:3px}
+.v2-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.v2-links button{font:inherit;color:#fff0cb;background:#ffffff09;border:1px solid var(--line);border-radius:16px;padding:14px 8px;cursor:pointer}
+.v2-footer{text-align:center;color:#d7c8bc;font-size:12px;padding:10px 12px 24px}
+@media(min-width:700px){.main-feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.today-mini-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </body>
 </html>
