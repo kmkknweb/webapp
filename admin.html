@@ -265,15 +265,7 @@ button {
       font-size: 14px;
     }
   </style>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="admin-v2-ui">
-:root{--bg:#f5f1eb;--panel:#fff;--panel2:#f8f4ee;--text:#33232a;--muted:#695b60;--gold2:#805525;--line:#e5d9cf;--shadow:0 8px 28px #54202b0c}
-body{background:#f5f1eb;color:var(--text);font-family:'Noto Sans Thai',sans-serif;padding:clamp(12px,3vw,30px)}
-.wrap{max-width:1180px}.hero{background:linear-gradient(120deg,#68192b,#963b42);color:#fff;padding:24px;border-radius:22px;margin-bottom:20px}.hero p{color:#f9e5d9}.hero .badge{color:#ffe3a4}
-.grid-main{display:block}.grid-main>.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px)}.card h2{color:#741d30}.hint,.small{color:#695b60}
-input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}label{color:#70452f;font-weight:600}button{font-weight:700;min-height:44px}.secondary{background:#f5eee8;color:#692337;border:1px solid #e0d1c8}.status{color:#805525}.preview,.preview-box,.table-wrap{background:#faf6f1;border-color:#e5d9cf}th,td{border-color:#e5d9cf}th{background:#f5eee8;color:#70452f}.ok{color:#187044}.bad{color:#a32336}
-.admin-v2-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:0 0 20px}.admin-v2-nav button{background:white;color:#702236;border:1px solid #e1d3ca;border-radius:12px;padding:12px;font-size:14px;text-align:left}.admin-v2-nav button[aria-pressed=true]{background:#782338;color:white;border-color:#782338}.admin-v2-hidden{display:none!important}.admin-v2-nav button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #b67d30;outline-offset:2px}.stats-card{max-width:100%}
-@media(max-width:480px){.admin-v2-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:23px}}
-</style></head>
+</head>
 
 
 
@@ -285,7 +277,7 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
 
     <div class="hero">
       <div class="badge">Firebase Admin • Notice + Popup + Notification + Activity</div>
-      <h1>ศูนย์บริหารจัดการอากงอาม่าออนไลน์</h1>
+      <h1>จัดการประกาศ, Popup, Notification และกิจกรรม</h1>
       <p>หน้านี้บันทึกข้อมูลไปที่ Firestore เดิม แยกเป็น <b>settings/notice</b>, <b>settings/popupNotice</b>, ระบบส่ง Push และ Activity ผ่าน Apps Script</p>
     </div>
 
@@ -502,7 +494,6 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
    onmouseout="this.style.opacity='0.75'">
   ↗ ดู preview ธีมทั้งหมด
         </a>
-</section>
 <section class="card full">
   <h2>6) Time Capsule — จัดการกิจกรรม</h2>
   <p class="hint">ตั้งค่างานที่ใช้สำหรับฝากคำอธิษฐาน และใช้ดึงรายชื่อในอนาคต</p>
@@ -540,7 +531,9 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
     </div>
   </div>
 </section>
-<!-- ════ PHOTO FRAME SETTINGS ════ -->
+   
+      </section>
+!-- ════ PHOTO FRAME SETTINGS ════ -->
 <section class="card full" style="margin-top:14px">
   <h2>7) ตั้งค่ากรอบภาพ (photo-frame.html)</h2>
   <p class="hint">
@@ -596,7 +589,7 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
 !-- ════ CHARITY SETTINGS ════ -->
       <section class="card full">
 <div class="rotan-admin">
-  <h2>8) ตั้งค่าโรงทานเสมือนจริง — เดือนนี้</h2>
+  <h2>8) ตั้งค่าโรงทานเสมือนจริง — เดือนนี้</h3>
 
   <label>ป้ายกำกับบนวีดีโอ (tag)</label>
   <input id="ra-tag" type="text" placeholder="เช่น ร่วมบุญโรงทานประจำเดือนพฤษภาคม" value="ร่วมบุญโรงทานประจำเดือน">
@@ -723,10 +716,10 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
       try{ setStatus('noticeStatus','กำลังบันทึก Notice...'); const data={version:Number($('noticeVersion').value||1),show:$('noticeShow').value==='true',title:$('noticeTitle').value.trim(),message:$('noticeMessage').value.trim(),updatedAt:new Date().toISOString()}; await db.collection('settings').doc('notice').set(data); updateNoticePreview(); setStatus('noticeStatus','บันทึก Notice สำเร็จ'); alert('บันทึก Notice สำเร็จ'); }catch(e){ console.error(e); setStatus('noticeStatus','บันทึก Notice ไม่สำเร็จ'); alert('บันทึก Notice ไม่สำเร็จ'); }
     }
     async function loadPopup(){
-      try{ setStatus('popupStatus','กำลังโหลด Popup...'); const snap=await db.collection('settings').doc('popupNotice').get(); if(!snap.exists){setStatus('popupStatus','ยังไม่มีข้อมูล Popup'); updatePopupPreview(); return;} const d=snap.data(); $('popupEnabled').value=String(d.enabled ?? false); $('popupVersion').value=d.version??1; $('popupMaxShow').value=d.maxShow??3; $('popupTitle').value=d.title||''; $('popupMessage').value=d.message||''; $('popupButtonText').value=d.buttonText||'รับทราบ'; $('popupButtonUrl').value=d.buttonUrl||''; $('popupStartAt').value=isoToLocalDateTime(d.startAt); $('popupEndAt').value=isoToLocalDateTime(d.endAt); updatePopupPreview(); setStatus('popupStatus','โหลด Popup สำเร็จ'); }catch(e){ console.error(e); setStatus('popupStatus','โหลด Popup ไม่สำเร็จ: '+([e.code,e.message].filter(Boolean).join(' — ') || String(e))); }
+      try{ setStatus('popupStatus','กำลังโหลด Popup...'); const snap=await db.collection('settings').doc('popupNotice').get(); if(!snap.exists){setStatus('popupStatus','ยังไม่มีข้อมูล Popup'); updatePopupPreview(); return;} const d=snap.data(); $('popupEnabled').value=String(d.enabled ?? false); $('popupVersion').value=d.version??1; $('popupMaxShow').value=d.maxShow??3; $('popupTitle').value=d.title||''; $('popupMessage').value=d.message||''; $('popupButtonText').value=d.buttonText||'รับทราบ'; $('popupButtonUrl').value=d.buttonUrl||''; $('popupStartAt').value=isoToLocalDateTime(d.startAt); $('popupEndAt').value=isoToLocalDateTime(d.endAt); updatePopupPreview(); setStatus('popupStatus','โหลด Popup สำเร็จ'); }catch(e){ console.error(e); setStatus('popupStatus','โหลด Popup ไม่สำเร็จ'); }
     }
     async function savePopup(){
-      try{ setStatus('popupStatus','กำลังบันทึก Popup...'); const data={enabled:$('popupEnabled').value==='true',version:Number($('popupVersion').value||1),maxShow:Number($('popupMaxShow').value||1),title:$('popupTitle').value.trim(),message:$('popupMessage').value.trim(),buttonText:$('popupButtonText').value.trim()||'รับทราบ',buttonUrl:$('popupButtonUrl').value.trim(),startAt:localDateTimeToIso($('popupStartAt').value),endAt:localDateTimeToIso($('popupEndAt').value),updatedAt:new Date().toISOString()}; await db.collection('settings').doc('popupNotice').set(data); updatePopupPreview(); setStatus('popupStatus','บันทึก Popup สำเร็จ'); alert('บันทึก Popup สำเร็จ'); }catch(e){ console.error(e); const detail = [e.code,e.message].filter(Boolean).join(' — ') || String(e); setStatus('popupStatus','บันทึก Popup ไม่สำเร็จ: '+detail); alert('บันทึก Popup ไม่สำเร็จ: '+detail); }
+      try{ setStatus('popupStatus','กำลังบันทึก Popup...'); const data={enabled:$('popupEnabled').value==='true',version:Number($('popupVersion').value||1),maxShow:Number($('popupMaxShow').value||1),title:$('popupTitle').value.trim(),message:$('popupMessage').value.trim(),buttonText:$('popupButtonText').value.trim()||'รับทราบ',buttonUrl:$('popupButtonUrl').value.trim(),startAt:localDateTimeToIso($('popupStartAt').value),endAt:localDateTimeToIso($('popupEndAt').value),updatedAt:new Date().toISOString()}; await db.collection('settings').doc('popupNotice').set(data); updatePopupPreview(); setStatus('popupStatus','บันทึก Popup สำเร็จ'); alert('บันทึก Popup สำเร็จ'); }catch(e){ console.error(e); setStatus('popupStatus','บันทึก Popup ไม่สำเร็จ'); alert('บันทึก Popup ไม่สำเร็จ'); }
     }
     async function disablePopup(){ $('popupEnabled').value='false'; updatePopupPreview(); await savePopup(); }
 
@@ -1502,8 +1495,6 @@ async function xiamsiSyncToSheet() {
     </script>
 
   
-<script id="admin-v2-navigation">
-(function(){const grid=document.querySelector('.grid-main');if(!grid)return;const defs=[['ลิงก์บริการ','copied1'],['ประกาศหน้าแรก','noticeVersion'],['Popup','popupEnabled'],['แจ้งเตือน','notifTitle'],['กิจกรรมชิงรางวัล','actWeek'],['การ์ดอวยพร','cardEnabled'],['Time Capsule','tcEventName'],['กรอบภาพ','pfStatus'],['โรงทานเสมือนจริง','ra-tag'],['เซียมซีชิงรางวัล','xiamsiStatus']];const entries=defs.map(([name,id])=>({name,panel:document.getElementById(id)?.closest('section.card')})).filter(x=>x.panel);const panels=Array.from(grid.children).filter(x=>x.matches('section.card'));for(const panel of panels){if(!entries.some(x=>x.panel===panel))entries.push({name:panel.querySelector('h2,h3')?.textContent||'เพิ่มเติม',panel});}const nav=document.createElement('nav');nav.className='admin-v2-nav';nav.setAttribute('aria-label','เมนูจัดการระบบ');const buttons=[];function show(panel){panels.forEach(p=>p.classList.toggle('admin-v2-hidden',!!panel&&p!==panel));buttons.forEach(({b,p})=>b.setAttribute('aria-pressed',String(p===panel)));}for(const {name,panel} of [{name:'แสดงทั้งหมด',panel:null},...entries]){const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>show(panel));nav.append(b);buttons.push({b,p:panel});}grid.before(nav);show(null);})();
-</script></body>
+</body>
 
 </html>
