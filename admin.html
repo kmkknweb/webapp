@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Notice, Popup & Notification</title>
+  <title>Agong Ama Admin</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="themes.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -300,9 +300,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
   <div class="wrap">
 
     <div class="hero">
-      <div class="badge">Firebase Admin • Notice + Popup + Notification + Activity</div>
+      <div class="badge">Agong Ama Core V2</div>
       <h1>ศูนย์บริหารจัดการอากงอาม่าออนไลน์</h1>
-      <p>หน้านี้บันทึกข้อมูลไปที่ Firestore เดิม แยกเป็น <b>settings/notice</b>, <b>settings/popupNotice</b>, ระบบส่ง Push และ Activity ผ่าน Apps Script</p>
+      <p>ระบบตั้งค่าผ่าน Apps Script และ Time Capsule เดิม</p>
     </div>
 
     <div class="grid-main">
@@ -381,26 +381,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       </section>
 
 
-      <section class="card full">
-        <h2>3) Push Notification</h2>
-        <p class="hint">ใช้สำหรับส่งแจ้งเตือนไปยังเครื่องที่กดอนุญาตรับ Notification แล้ว ระบบนี้ใช้ API เดิมจาก Vercel: <b id="apiBaseText"></b></p>
-        <div class="grid">
-          <div><label for="notifTitle">หัวข้อ Notification</label><input id="notifTitle" type="text" value="ประกาศจากศาลเจ้า"></div>
-          <div><label for="notifUrl">ลิงก์เมื่อกด Notification</label><input id="notifUrl" type="text" value="" placeholder="เช่น / หรือ ./activity.html"></div>
-        </div>
-        <label for="notifBody">ข้อความ Notification</label>
-        <textarea id="notifBody" placeholder="ข้อความที่ต้องการส่งแจ้งเตือน">มีข่าวสารใหม่จากศาลเจ้าปึงเถ่ากงม่าขอนแก่น</textarea>
-        <div class="btn-row">
-          <button id="sendNotifBtn">ส่ง Notification</button>
-          <button id="testApiBtn" class="secondary">ทดสอบ API</button>
-        </div>
-        <p class="status" id="notifStatus">พร้อมใช้งาน</p>
-        <div class="preview">
-          <div class="preview-title">บันทึกผลการส่ง</div>
-          <div class="preview-box small" id="notifLog">ยังไม่ได้ส่ง Notification</div>
-        </div>
-        <p class="small">หมายเหตุ: ปุ่มนี้เป็นฝั่ง admin สำหรับ “ส่ง” เท่านั้น ส่วนผู้ใช้ต้องกดอนุญาตรับ Notification จากหน้า install/index ที่มีปุ่มขอ permission และมี service worker <b>sw.js</b></p>
-      </section>
+      
 
 
       <section class="card full">
@@ -891,51 +872,7 @@ function coreDoc(section){return {get:async()=>{const d=await coreCall('getConfi
       });
     }
 
-    const NOTIFICATION_API_BASE = 'https://notifications-ebon.vercel.app';
-    if ($('apiBaseText')) $('apiBaseText').textContent = NOTIFICATION_API_BASE;
-    function logNotif(text){
-      const el = $('notifLog');
-      const line = `[${new Date().toLocaleTimeString()}] ${text}`;
-      el.textContent = el.textContent === 'ยังไม่ได้ส่ง Notification' ? line : el.textContent + '\n' + line;
-    }
-    async function testNotificationApi(){
-      try{
-        setStatus('notifStatus','กำลังทดสอบ API...');
-        const res = await fetch(`${NOTIFICATION_API_BASE}/api/send-notification`);
-        const data = await res.json();
-        logNotif('API พร้อมใช้งาน: ' + JSON.stringify(data));
-        setStatus('notifStatus','API พร้อมใช้งาน');
-      }catch(e){
-        console.error(e);
-        logNotif('ทดสอบ API ไม่สำเร็จ: ' + e.message);
-        setStatus('notifStatus','ทดสอบ API ไม่สำเร็จ');
-      }
-    }
-    async function sendNotification(){
-      try{
-        const title = $('notifTitle').value.trim() || 'ประกาศจากศาลเจ้า';
-        const body = $('notifBody').value.trim() || 'มีข่าวสารใหม่';
-        const url = $('notifUrl').value.trim() || '/';
-        setStatus('notifStatus','กำลังส่ง Notification...');
-        const res = await fetch(`${NOTIFICATION_API_BASE}/api/send-notification?action=send`, {
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({title, body, url})
-        });
-        const data = await res.json();
-        logNotif(`ส่งสำเร็จ ${data.sent ?? 0} เครื่อง, ล้มเหลว ${data.failed ?? 0} เครื่อง`);
-        setStatus('notifStatus',`ส่งสำเร็จ ${data.sent ?? 0} เครื่อง, ล้มเหลว ${data.failed ?? 0} เครื่อง`);
-        alert(`ส่ง Notification แล้ว\nสำเร็จ ${data.sent ?? 0} เครื่อง\nล้มเหลว ${data.failed ?? 0} เครื่อง`);
-      }catch(e){
-        console.error(e);
-        logNotif('ส่ง Notification ไม่สำเร็จ: ' + e.message);
-        setStatus('notifStatus','ส่ง Notification ไม่สำเร็จ');
-        alert('ส่ง Notification ไม่สำเร็จ');
-      }
-    }
-
-
-    // ════════════════════════════════════════════════
+        // ════════════════════════════════════════════════
     // GREETING CARD ADMIN — ใช้ CARD_CATEGORIES จาก themes.js
     // ════════════════════════════════════════════════
     (function(){
@@ -1044,7 +981,7 @@ function coreDoc(section){return {get:async()=>{const d=await coreCall('getConfi
     loadCard();
     // ════════════════════════════════════════════════
 
-    $('saveNoticeBtn').addEventListener('click',saveNotice); $('loadNoticeBtn').addEventListener('click',loadNotice); $('savePopupBtn').addEventListener('click',savePopup); $('loadPopupBtn').addEventListener('click',loadPopup); $('disablePopupBtn').addEventListener('click',disablePopup); $('sendNotifBtn').addEventListener('click',sendNotification); $('testApiBtn').addEventListener('click',testNotificationApi); $('saveActivityQuestionBtn').addEventListener('click',saveActivityQuestion); $('loadActivityQuestionBtn').addEventListener('click',loadActivityQuestion); $('loadAnswersBtn').addEventListener('click',loadAnswers); $('setupActivitySheetBtn').addEventListener('click',setupActivitySheet); $('saveWinnerBtn').addEventListener('click',saveWinner); $('loadWinnersBtn').addEventListener('click',loadWinners);
+    $('saveNoticeBtn').addEventListener('click',saveNotice); $('loadNoticeBtn').addEventListener('click',loadNotice); $('savePopupBtn').addEventListener('click',savePopup); $('loadPopupBtn').addEventListener('click',loadPopup); $('disablePopupBtn').addEventListener('click',disablePopup);   $('saveActivityQuestionBtn').addEventListener('click',saveActivityQuestion); $('loadActivityQuestionBtn').addEventListener('click',loadActivityQuestion); $('loadAnswersBtn').addEventListener('click',loadAnswers); $('setupActivitySheetBtn').addEventListener('click',setupActivitySheet); $('saveWinnerBtn').addEventListener('click',saveWinner); $('loadWinnersBtn').addEventListener('click',loadWinners);
     loadNotice(); loadPopup(); updateNoticePreview(); updatePopupPreview();
 
 
@@ -1520,7 +1457,7 @@ async function xiamsiSyncToSheet() {
 
   
 <script id="admin-v2-navigation">
-(function(){const grid=document.querySelector('.grid-main');if(!grid)return;const defs=[['ลิงก์บริการ','copied1'],['ประกาศหน้าแรก','noticeVersion'],['Popup','popupEnabled'],['แจ้งเตือน','notifTitle'],['กิจกรรมชิงรางวัล','actWeek'],['การ์ดอวยพร','cardEnabled'],['Time Capsule','tcEventName'],['กรอบภาพ','pfStatus'],['โรงทานเสมือนจริง','ra-tag'],['เซียมซีชิงรางวัล','xiamsiStatus']];const entries=defs.map(([name,id])=>({name,panel:document.getElementById(id)?.closest('section.card')})).filter(x=>x.panel);const panels=Array.from(grid.children).filter(x=>x.matches('section.card'));for(const panel of panels){if(!entries.some(x=>x.panel===panel))entries.push({name:panel.querySelector('h2,h3')?.textContent||'เพิ่มเติม',panel});}const nav=document.createElement('nav');nav.className='admin-v2-nav';nav.setAttribute('aria-label','เมนูจัดการระบบ');const buttons=[];function show(panel){panels.forEach(p=>p.classList.toggle('admin-v2-hidden',!!panel&&p!==panel));buttons.forEach(({b,p})=>b.setAttribute('aria-pressed',String(p===panel)));}for(const {name,panel} of [{name:'แสดงทั้งหมด',panel:null},...entries]){const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>show(panel));nav.append(b);buttons.push({b,p:panel});}grid.before(nav);show(null);})();
+(function(){const grid=document.querySelector('.grid-main');if(!grid)return;const defs=[['ลิงก์บริการ','copied1'],['ประกาศหน้าแรก','noticeVersion'],['Popup','popupEnabled'],['กิจกรรมชิงรางวัล','actWeek'],['การ์ดอวยพร','cardEnabled'],['Time Capsule','tcEventName'],['กรอบภาพ','pfStatus'],['โรงทานเสมือนจริง','ra-tag'],['เซียมซีชิงรางวัล','xiamsiStatus']];const entries=defs.map(([name,id])=>({name,panel:document.getElementById(id)?.closest('section.card')})).filter(x=>x.panel);const panels=Array.from(grid.children).filter(x=>x.matches('section.card'));for(const panel of panels){if(!entries.some(x=>x.panel===panel))entries.push({name:panel.querySelector('h2,h3')?.textContent||'เพิ่มเติม',panel});}const nav=document.createElement('nav');nav.className='admin-v2-nav';nav.setAttribute('aria-label','เมนูจัดการระบบ');const buttons=[];function show(panel){panels.forEach(p=>p.classList.toggle('admin-v2-hidden',!!panel&&p!==panel));buttons.forEach(({b,p})=>b.setAttribute('aria-pressed',String(p===panel)));}for(const {name,panel} of [{name:'แสดงทั้งหมด',panel:null},...entries]){const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>show(panel));nav.append(b);buttons.push({b,p:panel});}grid.before(nav);show(null);})();
 </script></body>
 
 </html>
