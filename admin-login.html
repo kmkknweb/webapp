@@ -173,21 +173,20 @@ input:focus{outline:none;border-color:#7a0019;background:#fff;}
 
     <div class="divider"></div>
 
-    <label>อีเมล</label>
+    <label for="email">ชื่อผู้ใช้งาน</label>
     <div class="input-wrap">
-      <input type="email" id="email" placeholder="กรอกอีเมล"/>
+      <input type="text" id="email" autocomplete="username" placeholder="กรอกชื่อผู้ใช้งาน"/>
     </div>
 
     <label>รหัสผ่าน</label>
     <div class="input-wrap">
-      <input type="password" id="password" placeholder="กรอกรหัสผ่าน"/>
+      <input type="password" autocomplete="current-password" id="password" placeholder="กรอกรหัสผ่าน"/>
       <span class="eye" onclick="togglePass(event)">👁</span>
     </div>
 
     <button class="btn" onclick="login()">เข้าสู่ระบบ</button>
-    <button type="button" class="btn" style="background:#f5eee8;color:#7a0019" onclick="resetPassword()">ลืมรหัสผ่าน</button><p id="msg" role="status"></p><div id="existingSession" hidden style="margin-top:14px"><p id="sessionEmail"></p><a href="admin.html">เข้าสู่หน้า Admin ด้วยบัญชีนี้</a></div>
-
-    <div class="access-notice">
+    <p id="msg" role="status"></p>
+<div class="access-notice">
       <div class="access-notice-bar"></div>
 
       <div class="access-notice-head">
@@ -199,21 +198,7 @@ input:focus{outline:none;border-color:#7a0019;background:#fff;}
       </div>
 
       <div class="access-notice-body">
-        <p class="access-notice-text">
-          หากต้องการใช้งานระบบ กรุณาส่งอีเมลที่ต้องการสมัครไปที่
-          <span class="access-email">kongmakhonkaen@gmail.com</span>
-        </p>
-
-        <p class="access-notice-text">
-          หากต้องการใช้งานระบบ กรุณาส่งอีเมลที่ต้องการสมัครไปที่
-          kongmakhonkaen@gmail.com
-          ภายหลังการพิจารณาอนุมัติ หากท่านได้รับสิทธิ์เข้าใช้งานระบบ
-          จะมีอีเมลแจ้งให้ท่านดำเนินการตั้งรหัสผ่านใหม่ด้วยตนเอง
-          <br><br>
-          *** กรุณาตรวจสอบ Spam box ในอีเมลของท่าน ***
-        </p>
-
-        <div class="access-notice-warning">
+        <p class="access-notice-text">ใช้บัญชีที่ผู้ดูแลระบบกำหนด หากลืมรหัสผ่านให้ติดต่อผู้ดูแลระบบ</p><div class="access-notice-warning">
           *** สงวนสิทธิ์ในการอนุมัติเฉพาะผู้ที่เกี่ยวข้องจำเป็นเท่านั้น ***
         </div>
 
@@ -248,56 +233,26 @@ function togglePass(event) {
 }
 </script>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCwa0kXIAwtDIsFOLoK6pP1SpQaFE-_Sx8",
-  authDomain: "admin-app-9f332.firebaseapp.com",
-  projectId: "admin-app-9f332",
-  storageBucket: "admin-app-9f332.firebasestorage.app",
-  messagingSenderId: "374111934181",
-  appId: "1:374111934181:web:7c15a13ad37c7a2136260c"
-};
-
-// เปลี่ยนลิงก์นี้เป็นหน้าเมนูรวมใน GitHub ของคุณ
-
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-onAuthStateChanged(auth,user=>{document.getElementById('existingSession').hidden=!user;document.getElementById('sessionEmail').textContent=user?'บัญชีที่เข้าสู่ระบบอยู่: '+(user.email||''):'';});
-window.resetPassword=async function(){const email=document.getElementById('email').value.trim();const msg=document.getElementById('msg');if(!email){msg.textContent='กรุณากรอกอีเมลบัญชีเดิมก่อน';return;}try{await sendPasswordResetEmail(auth,email);msg.textContent='หากบัญชีนี้มีอยู่ โปรดตรวจสอบอีเมลและ Spam';}catch(e){msg.textContent='ส่งคำขอไม่สำเร็จ: '+(e.code||'โปรดลองใหม่');}};
-document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')window.login();});
-
-window.login = function() {
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  const msg = document.getElementById('msg');
-
-  if (!email || !password) {
-    msg.innerText = 'กรุณากรอกอีเมลและรหัสผ่าน';
-    msg.style.color = '#c0392b';
-    return;
-  }
-
-  msg.innerText = 'กำลังเข้าสู่ระบบ...';
-  msg.style.color = '#888';
-
-  signInWithEmailAndPassword(auth, email, password)
-    .then(() => {
-      msg.style.color = '#2e7d32';
-      msg.innerText = '✓ เข้าสู่ระบบสำเร็จ กำลังเข้าสู่หน้า Admin...';
-
-      setTimeout(() => {
-        window.location.href = 'admin.html';
-      }, 500);
-    })
-    .catch(() => {
-      msg.style.color = '#c0392b';
-      msg.innerText = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
-    });
-};
+<script>
+const CORE_API='https://script.google.com/macros/s/AKfycbzx6CTM_N75LhDBfTQymh0TXuL36rZWPpzBUFWnhSuP3vedhrudximoTN_GYxCQ0IwD/exec';
+let busy=false;
+async function login(){
+ if(busy)return;
+ const msg=document.getElementById('msg');
+ const username=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ if(!username||!password){msg.textContent='กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';return;}
+ busy=true;msg.textContent='กำลังตรวจสอบ...';
+ try{
+ const response=await fetch(CORE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'login',username,password}),credentials:'omit'});
+ const result=await response.json();
+ if(!result.ok||!result.data?.token)throw new Error(result.error||'LOGIN_FAILED');
+ sessionStorage.setItem('agongCoreSession',result.data.token);
+ document.getElementById('password').value='';
+ location.replace('admin.html');
+ }catch(e){msg.textContent='เข้าสู่ระบบไม่สำเร็จ: '+e.message;}finally{busy=false;}
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
 </script>
 </body>
 </html>
