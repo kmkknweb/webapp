@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>การ์ดอวยพร · ศาลเจ้าปึงเถ่ากงม่า ขอนแก่น</title>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+
 <script src="themes.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -761,9 +761,11 @@ html,body{height:100%;font-family:var(--font);overflow-x:hidden}
 
 <script>
 /* ══ Firebase ══ */
-const FC={apiKey:"AIzaSyCLr6yKfOOnR2IqBQc2ytCEpMuTTrgcZ9Q",authDomain:"webapp-5a606.firebaseapp.com",projectId:"webapp-5a606",storageBucket:"webapp-5a606.firebasestorage.app",messagingSenderId:"4647661737",appId:"1:4647661737:web:5729d78923c3b5b53739b8"};
-if(!firebase.apps.length)firebase.initializeApp(FC);
-const db=firebase.firestore();
+async function readCoreConfig(section){
+ const response=await fetch('https://script.google.com/macros/s/AKfycbzx6CTM_N75LhDBfTQymh0TXuL36rZWPpzBUFWnhSuP3vedhrudximoTN_GYxCQ0IwD/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',body:JSON.stringify({action:'getConfig',section})});
+ const result=await response.json();if(!result.ok)throw Error(result.error);const d=result.data||{};return {exists:Object.keys(d).length>0,data:()=>d};
+}
+const db={collection:()=>({doc:key=>({get:()=>readCoreConfig(({notice:'Notice',popupNotice:'Popup',greetingCard:'GreetingCards',photoFrame:'PhotoFrame'})[key]),onSnapshot:(ok,fail)=>{const load=()=>readCoreConfig(({notice:'Notice',popupNotice:'Popup'})[key]).then(ok).catch(fail);load();return ()=>{};}})})};
 
 /* ══ THEME CATALOGUE ══ */
 // THEMES loaded from themes.js
