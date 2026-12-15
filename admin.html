@@ -265,7 +265,15 @@ button {
       font-size: 14px;
     }
   </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="admin-v2-ui">
+:root{--bg:#f5f1eb;--panel:#fff;--panel2:#f8f4ee;--text:#33232a;--muted:#695b60;--gold2:#805525;--line:#e5d9cf;--shadow:0 8px 28px #54202b0c}
+body{background:#f5f1eb;color:var(--text);font-family:'Noto Sans Thai',sans-serif;padding:clamp(12px,3vw,30px)}
+.wrap{max-width:1180px}.hero{background:linear-gradient(120deg,#68192b,#963b42);color:#fff;padding:24px;border-radius:22px;margin-bottom:20px}.hero p{color:#f9e5d9}.hero .badge{color:#ffe3a4}
+.grid-main{display:block}.grid-main>.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px)}.card h2{color:#741d30}.hint,.small{color:#695b60}
+input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}label{color:#70452f;font-weight:600}button{font-weight:700;min-height:44px}.secondary{background:#f5eee8;color:#692337;border:1px solid #e0d1c8}.status{color:#805525}.preview,.preview-box,.table-wrap{background:#faf6f1;border-color:#e5d9cf}th,td{border-color:#e5d9cf}th{background:#f5eee8;color:#70452f}.ok{color:#187044}.bad{color:#a32336}
+.admin-v2-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:0 0 20px}.admin-v2-nav button{background:white;color:#702236;border:1px solid #e1d3ca;border-radius:12px;padding:12px;font-size:14px;text-align:left}.admin-v2-nav button[aria-pressed=true]{background:#782338;color:white;border-color:#782338}.admin-v2-hidden{display:none!important}.admin-v2-nav button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #b67d30;outline-offset:2px}.stats-card{max-width:100%}
+@media(max-width:480px){.admin-v2-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:23px}}
+</style></head>
 
 
 
@@ -277,7 +285,7 @@ button {
 
     <div class="hero">
       <div class="badge">Firebase Admin • Notice + Popup + Notification + Activity</div>
-      <h1>จัดการประกาศ, Popup, Notification และกิจกรรม</h1>
+      <h1>ศูนย์บริหารจัดการอากงอาม่าออนไลน์</h1>
       <p>หน้านี้บันทึกข้อมูลไปที่ Firestore เดิม แยกเป็น <b>settings/notice</b>, <b>settings/popupNotice</b>, ระบบส่ง Push และ Activity ผ่าน Apps Script</p>
     </div>
 
@@ -1495,6 +1503,8 @@ async function xiamsiSyncToSheet() {
     </script>
 
   
-</body>
+<script id="admin-v2-navigation">
+(function(){const grid=document.querySelector('.grid-main');if(!grid)return;const panels=Array.from(grid.children).filter(x=>x.matches('section.card'));if(!panels.length)return;const nav=document.createElement('nav');nav.className='admin-v2-nav';nav.setAttribute('aria-label','เมนูจัดการระบบ');const names=['ลิงก์บริการ','ประกาศหน้าแรก','Popup','แจ้งเตือน','กิจกรรมชิงรางวัล','การ์ดอวยพร','Time Capsule','กรอบภาพ','โรงทานเสมือนจริง','เซียมซีชิงรางวัล','คู่มือทดสอบ'];const buttons=[];function show(i){panels.forEach((p,j)=>p.classList.toggle('admin-v2-hidden',i!==-1&&i!==j));buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i+1)));}['แสดงทั้งหมด',...panels.map((p,i)=>names[i]||p.querySelector('h2,h3')?.textContent||'เมนูเพิ่มเติม')].forEach((name,j)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>show(j-1));nav.append(b);buttons.push(b)});grid.before(nav);show(-1);})();
+</script></body>
 
 </html>
