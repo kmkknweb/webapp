@@ -1,10 +1,9 @@
-const CACHE_NAME = 'agong-app-v15';
+const CACHE_NAME = 'agong-app-v16';
 
 const URLS_TO_CACHE = [
   './',
   './index.html',
   './activity.html',
-  './notify.html',
   './agong.png',
   './manifest.json'
 ];
@@ -31,7 +30,13 @@ self.addEventListener('activate', event => {
           })
         );
       })
-      .then(() => self.clients.claim())
+      .then(async () => {
+        try {
+          const subscription = await self.registration.pushManager?.getSubscription();
+          if (subscription) await subscription.unsubscribe();
+        } catch (error) { console.warn('Push cleanup failed', error); }
+        return self.clients.claim();
+      })
   );
 });
 
@@ -49,8 +54,7 @@ self.addEventListener('fetch', event => {
   if (
     url.pathname.endsWith('/webapp/') ||
     url.pathname.endsWith('/webapp/index.html') ||
-    url.pathname.endsWith('/webapp/activity.html') ||
-    url.pathname.endsWith('/webapp/notify.html')
+    url.pathname.endsWith('/webapp/activity.html')
   ) {
     event.respondWith(
       fetch(event.request)
@@ -74,56 +78,4 @@ self.addEventListener('fetch', event => {
     })
   );
 });
-
-self.addEventListener('push', event => {
-  let data = {};
-
-  try {
-    data = event.data ? event.data.json() : {};
-  } catch (e) {
-    data = {
-      title: 'แจ้งเตือนจากศาลเจ้า',
-      body: event.data ? event.data.text() : ''
-    };
-  }
-
-  const title = data.title || 'แจ้งเตือนจากศาลเจ้า';
-
-  const options = {
-    body: data.body || '',
-    icon: './agong.png',
-    badge: './agong.png',
-    data: {
-      url: data.url || './index.html'
-    }
-  };
-
-  event.waitUntil(
-    self.registration.showNotification(title, options)
-  );
-});
-
-self.addEventListener('notificationclick', event => {
-  event.notification.close();
-
-  const targetUrl = event.notification.data?.url || './index.html';
-
-  event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true })
-      .then(clientList => {
-        for (const client of clientList) {
-          if ('focus' in client) {
-            client.navigate(targetUrl);
-            return client.focus();
-          }
-        }
-
-        if (clients.openWindow) {
-          return clients.openWindow(targetUrl);
-        }
-      })
-  );
-});
-
-
 
