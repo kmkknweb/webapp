@@ -279,6 +279,17 @@ input,textarea,select{background:#fff;color:#33232a;border:1px solid #cbbdb7}lab
 
 <body><script>
 const CORE_API='https://script.google.com/macros/s/AKfycbzx6CTM_N75LhDBfTQymh0TXuL36rZWPpzBUFWnhSuP3vedhrudximoTN_GYxCQ0IwD/exec';
+function openPasswordDialog(){
+ const d=document.createElement('dialog');
+ d.style.cssText='width:min(92vw,420px);padding:24px;border:1px solid #e5d6d0;border-radius:18px;background:#fff;color:#49232b;font-family:Noto Sans Thai,sans-serif;margin:auto';
+ d.innerHTML='<form><h2>เปลี่ยนรหัสผ่าน</h2><label>รหัสผ่านปัจจุบัน<input name="old" type="password" autocomplete="current-password" required></label><label>รหัสผ่านใหม่ (อย่างน้อย 12 ตัวอักษร)<input name="next" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label><label>ยืนยันรหัสผ่านใหม่<input name="confirm" type="password" autocomplete="new-password" required></label><p role="status" style="color:#a00024"></p><button type="submit">บันทึกรหัสผ่าน</button><button type="button" data-cancel>ยกเลิก</button></form>';
+ document.body.append(d);
+ const f=d.querySelector('form'), status=d.querySelector('[role=status]'), save=f.querySelector('[type=submit]');
+ d.querySelector('[data-cancel]').onclick=()=>d.close();
+ d.addEventListener('close',()=>d.remove(),{once:true});
+ f.onsubmit=async(e)=>{e.preventDefault();const oldPassword=f.elements.old.value,newPassword=f.elements.next.value,confirmPassword=f.elements.confirm.value;if(newPassword!==confirmPassword){status.textContent='รหัสผ่านใหม่ไม่ตรงกัน';return;}save.disabled=true;status.textContent='กำลังบันทึก...';try{const result=await coreCall('changePassword',{oldPassword,newPassword,confirmPassword});if(!result.changed)throw Error('PASSWORD_CHANGE_NOT_CONFIRMED');sessionStorage.removeItem('agongCoreSession');alert('เปลี่ยนรหัสผ่านสำเร็จ กรุณาเข้าสู่ระบบใหม่');location.replace('admin-login.html');}catch(err){status.textContent=({INVALID_OLD_PASSWORD:'รหัสผ่านเดิมไม่ถูกต้อง',PASSWORD_MUST_BE_DIFFERENT:'รหัสใหม่ต้องต่างจากรหัสเดิม',PASSWORD_LENGTH_12_TO_128:'รหัสผ่านต้องมี 12–128 ตัวอักษร'})[err.message]||err.message;save.disabled=false;}};
+ d.showModal();
+}
 async function coreCall(action,data={}){
  const response=await fetch(CORE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',body:JSON.stringify({action,...data,token:sessionStorage.getItem('agongCoreSession')})});
  const result=await response.json();if(!result.ok)throw Error(result.error);return result.data;
@@ -289,7 +300,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const bar=document.createElement('div');bar.style.cssText='display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px';
  const label=document.createElement('span');label.textContent='ผู้ดูแล: '+auth.username;
  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;};
- bar.append(label,button('ออกจากระบบ',async()=>{try{await coreCall('logout');sessionStorage.removeItem('agongCoreSession');location.replace('admin-login.html');}catch(e){alert(e.message);}}),button('ระยะเวลา Login',async()=>{try{const old=await coreCall('getSessionHours');const hours=prompt('จำนวนชั่วโมง หรือ NEVER (มีผลกับการ Login ครั้งใหม่)',old);if(hours!==null){await coreCall('setSessionHours',{hours});alert('บันทึกแล้ว');}}catch(e){alert(e.message);}}),button('เปลี่ยนรหัสผ่าน',async()=>{const oldPassword=prompt('รหัสผ่านเดิม');if(!oldPassword)return;try{const result=await coreCall('changePassword',{oldPassword});prompt('คัดลอกรหัสผ่านใหม่เก็บไว้ก่อนกด OK',result.newPassword);sessionStorage.removeItem('agongCoreSession');location.replace('admin-login.html');}catch(e){alert(e.message);}}));
+ bar.append(label,button('ออกจากระบบ',async()=>{try{await coreCall('logout');sessionStorage.removeItem('agongCoreSession');location.replace('admin-login.html');}catch(e){alert(e.message);}}),button('ระยะเวลา Login',async()=>{try{const old=await coreCall('getSessionHours');const hours=prompt('จำนวนชั่วโมง หรือ NEVER (มีผลกับการ Login ครั้งใหม่)',old);if(hours!==null){await coreCall('setSessionHours',{hours});alert('บันทึกแล้ว');}}catch(e){alert(e.message);}}),button('เปลี่ยนรหัสผ่าน',openPasswordDialog));
  document.querySelector('.wrap')?.prepend(bar);document.documentElement.classList.add('admin-auth-ready');
  }catch(e){location.replace('admin-login.html');}
 });
